@@ -1,16 +1,13 @@
 "use client";
 
-export const dynamic = "force-dynamic";
-
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 );
-
-import { useSearchParams } from "next/navigation";
 
 type Message = {
   id: string;
@@ -20,6 +17,7 @@ type Message = {
   is_read: boolean;
   image_url?: string | null;
 };
+
 export default function AdminChatPage() {
   const searchParams = useSearchParams();
   const ticketId = searchParams.get("id");
@@ -27,7 +25,6 @@ export default function AdminChatPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
-
   const fetchMessages = async (id: string) => {
     const { data } = await supabase
       .from("support_messages")
